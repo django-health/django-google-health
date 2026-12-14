@@ -576,13 +576,13 @@ def _rollup_value(
     if data_type == DATA_TYPE_ACTIVE_ZONE_MINUTES:
         # Sum across all heart-rate zones for a single "active zone minutes" value.
         total = 0
-        for field in (
+        for zone_key in (
             "sumInFatBurnHeartZone",
             "sumInCardioHeartZone",
             "sumInPeakHeartZone",
         ):
-            if field in block:
-                total += int(block[field])
+            if zone_key in block:
+                total += int(block[zone_key])
         return str(total), "min"
     return None
 
